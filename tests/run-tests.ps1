@@ -113,8 +113,9 @@ try {
     Assert-True ($goodLogin.Status -eq 200 -and $goodLogin.Json['ok'] -eq $true) "Mark Hinken signs in successfully"
 
     $rHome = Invoke-Json $c 'GET' "$baseUrl/" $null
-    Assert-True ($rHome.Status -eq 200 -and $rHome.Body -match 'Live Balance Overview' -and $rHome.Body -match 'Client Profile') "Client home page contains Home and Client Profile tabs"
-    Assert-True ($rHome.Body -notmatch 'Request Refund' -and $rHome.Body -notmatch 'id="tab-refund"') 'Client portal no longer includes Request Refund page'
+    Assert-True ($rHome.Status -eq 200 -and $rHome.Body -match 'Live Balance Overview' -and $rHome.Body -match 'Request for Refund' -and $rHome.Body -match 'Client Profile') "Client home page contains Home, Request for Refund, and Client Profile tabs"
+    Assert-True ($rHome.Body -match 'id="tab-refund"' -and $rHome.Body -match 'Refer to refund manager') 'Request for Refund page includes Pending / Refer to refund manager status'
+    Assert-True ($rHome.Body -match 'refund-select-all-cb' -and $rHome.Body -match 'Select All Transactions') 'Refund page has Select All Transactions option'
     Assert-True ($rHome.Body -notmatch '<th>Date</th>') 'Home Transaction History has no Date column'
     Assert-True ($rHome.Body -notmatch 'prof-email' -and $rHome.Body -notmatch 'prof-phone') 'Client profile omits email address and phone number'
 

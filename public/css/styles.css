@@ -560,6 +560,49 @@ tbody tr:hover {
 .alert-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
 .alert-info    { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
 
+.refund-status-callout {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-left: 4px solid #d97706;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.refund-status-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--warning-text);
+  margin: 0;
+}
+
+.refund-subnote {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warning-text);
+  margin-top: 4px;
+}
+
+.refund-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.refund-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 /* Footer */
 .site-footer {
   margin-top: auto;

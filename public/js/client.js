@@ -4,8 +4,10 @@
   const api = window.P2FApi;
   let state = {
     overview: null,
+    refunds: null,
     profile: null,
     showFullAccount: false,
+    selectedPaymentIds: new Set(),
     activeTab: "home"
   };
 
@@ -23,6 +25,7 @@
     });
 
     if (tabName === "home") loadOverview();
+    if (tabName === "refund") loadRefunds();
     if (tabName === "profile") loadProfile();
   }
 
@@ -143,6 +146,184 @@
     try {
       state.overview = await api.request("/api/client/overview");
       renderOverview();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Request for Refund Tab Rendering
+  function updateRefundSelectionSummary() {
+    const data = state.refunds;
+    if (!data) return;
+
+    let selectedCents = 0;
+    let count = 0;
+    let eligibleCount = 0;
+    (data.payments || []).forEach(function (p) {
+      if (p.eligible) {
+        eligibleCount++;
+        if (state.selectedPaymentIds.has(p.id)) {
+          count++;
+          selectedCents += Number(p.amountCents || 0);
+        }
+      }
+    });
+
+    const masterCb = document.getElementById("refund-select-all-cb");
+    if (masterCb) {
+      masterCb.disabled = eligibleCount === 0;
+      masterCb.checked = eligibleCount > 0 && count === eligibleCount;
+      masterCb.indeterminate = count > 0 && count < eligibleCount;
+    }
+
+    document.getElementById("selected-count").textContent = String(count);
+    document.getElementById("selected-total").textContent = api.formatUsd(selectedCents);
+    document.getElementById("submit-refund-btn").disabled = count === 0;
+  }
+
+  function renderRefundStatusCell(status) {
+    const s = String(status || "").toUpperCase();
+    if (s === "PENDING_REVIEW" || s === "PENDING") {
+      return api.statusBadge(s) + '<div class="refund-subnote">Refer to refund manager</div>';
+    }
+    return api.statusBadge(s);
+  }
+
+  function renderRefunds() {
+    const data = state.refunds;
+    if (!data) return;
+
+    document.getElementById("refund-eligible-total").textContent = api.formatUsd(data.balance.eligibleForRefundCents);
+    document.getElementById("refund-payout-destination").textContent = data.payoutDestination || "Verified Account";
+
+    const requests = data.refundRequests || [];
+    const pendingReqs = requests.filter(function (r) {
+      return r.status === "PENDING_REVIEW" || r.status === "PENDING";
+    });
+    const statusBanner = document.getElementById("refund-status-banner");
+    const statusSummary = document.getElementById("refund-status-summary");
+    if (pendingReqs.length > 0) {
+      let pendingSum = 0;
+      pendingReqs.forEach(function (r) { pendingSum += Number(r.amountCents || 0); });
+      statusSummary.textContent =
+        pendingReqs.length + " pending refund request(s) totaling " + api.formatUsd(pendingSum) + ".";
+      statusBanner.classList.remove("hidden");
+    } else {
+      statusBanner.classList.add("hidden");
+    }
+
+    const paymentsBody = document.getElementById("refund-payments-body");
+    const payments = data.payments || [];
+    if (payments.length === 0) {
+      paymentsBody.innerHTML = '<tr><td colspan="5" class="empty-state-cell" style="color: var(--text-muted);">No payments found.</td></tr>';
+    } else {
+      paymentsBody.innerHTML = payments.map(function (p) {
+        const checked = p.eligible && state.selectedPaymentIds.has(p.id) ? "checked" : "";
+        const disabled = p.eligible ? "" : "disabled";
+        return (
+          "<tr>" +
+          '<td data-label="Select"><input type="checkbox" class="refund-pay-cb" data-id="' + api.escapeHtml(p.id) + '" ' + checked + " " + disabled + " /></td>" +
+          '<td data-label="Reference" class="tabular" style="font-weight: 600;">' + api.escapeHtml(p.referenceCode) + "</td>" +
+          '<td data-label="Service">' + api.escapeHtml(p.serviceDescription) + "</td>" +
+          '<td data-label="Refund Status">' + renderRefundStatusCell(p.refundStatus) + "</td>" +
+          '<td data-label="Amount (USD)" class="text-right tabular" style="font-weight: 700;">' + api.formatUsd(p.amountCents) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+
+      paymentsBody.querySelectorAll(".refund-pay-cb").forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          const id = cb.getAttribute("data-id");
+          if (cb.checked) state.selectedPaymentIds.add(id);
+          else state.selectedPaymentIds.delete(id);
+          updateRefundSelectionSummary();
+        });
+      });
+    }
+
+    const historyBody = document.getElementById("refund-history-body");
+    if (requests.length === 0) {
+      historyBody.innerHTML = '<tr><td colspan="6" class="empty-state-cell" style="color: var(--text-muted);">No refund requests submitted yet.</td></tr>';
+    } else {
+      historyBody.innerHTML = requests.map(function (r) {
+        return (
+          "<tr>" +
+          '<td data-label="Refund Ref" class="tabular" style="font-weight: 600;">' + api.escapeHtml(r.referenceCode) + "</td>" +
+          '<td data-label="Reason">' + api.escapeHtml(r.reason) + "</td>" +
+          '<td data-label="Destination">' + api.escapeHtml(r.payoutDestination) + "</td>" +
+          '<td data-label="Status"><div>' + renderRefundStatusCell(r.status) + "</div></td>" +
+          '<td data-label="Manager Notes" style="color: var(--text-secondary);">' + api.escapeHtml(r.adminNotes || "—") + "</td>" +
+          '<td data-label="Amount (USD)" class="text-right tabular" style="font-weight: 700;">' + api.formatUsd(r.amountCents) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    updateRefundSelectionSummary();
+  }
+
+  document.getElementById("select-all-eligible-btn").addEventListener("click", function () {
+    if (!state.refunds) return;
+    (state.refunds.payments || []).forEach(function (p) {
+      if (p.eligible) state.selectedPaymentIds.add(p.id);
+    });
+    renderRefunds();
+  });
+
+  document.getElementById("refund-select-all-cb").addEventListener("change", function (e) {
+    if (!state.refunds) return;
+    if (e.target.checked) {
+      (state.refunds.payments || []).forEach(function (p) {
+        if (p.eligible) state.selectedPaymentIds.add(p.id);
+      });
+    } else {
+      state.selectedPaymentIds.clear();
+    }
+    renderRefunds();
+  });
+
+  document.getElementById("clear-selected-btn").addEventListener("click", function () {
+    state.selectedPaymentIds.clear();
+    renderRefunds();
+  });
+
+  document.getElementById("refund-request-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const alertBox = document.getElementById("refund-alert");
+    alertBox.className = "alert hidden";
+
+    const paymentIds = Array.from(state.selectedPaymentIds);
+    if (paymentIds.length === 0) return;
+
+    const btn = document.getElementById("submit-refund-btn");
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+
+    try {
+      const reason = document.getElementById("refund-reason").value;
+      const notes = document.getElementById("refund-notes").value;
+      const res = await api.request("/api/client/refunds", {
+        method: "POST",
+        body: JSON.stringify({ paymentIds: paymentIds, reason: reason, notes: notes })
+      });
+      state.selectedPaymentIds.clear();
+      document.getElementById("refund-notes").value = "";
+      alertBox.innerHTML = "<strong>Pending</strong><br>Refer to refund manager (" + res.created.length + " payment(s) submitted).";
+      alertBox.className = "alert alert-info";
+      await Promise.all([loadRefunds(), loadOverview()]);
+    } catch (err) {
+      alertBox.textContent = err.message || "Could not submit refund request.";
+      alertBox.className = "alert alert-error";
+    } finally {
+      btn.textContent = "Submit Refund Request";
+      updateRefundSelectionSummary();
+    }
+  });
+
+  async function loadRefunds() {
+    try {
+      state.refunds = await api.request("/api/client/refunds");
+      renderRefunds();
     } catch (err) {
       console.error(err);
     }

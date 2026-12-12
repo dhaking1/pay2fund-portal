@@ -41,6 +41,13 @@
         </svg>
         Home — Live Balance Overview
       </button>
+      <button type="button" class="tab-btn" data-tab="refund">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+        Request for Refund
+      </button>
       <button type="button" class="tab-btn" data-tab="profile">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -164,7 +171,116 @@
       </section>
     </section>
 
-    <!-- TAB 2: CLIENT PROFILE & SECURITY -->
+    <!-- TAB 2: REQUEST FOR REFUND -->
+    <section id="tab-refund" class="tab-panel hidden">
+      <div id="refund-status-banner" class="refund-status-callout hidden" role="status" aria-live="polite">
+        <div>
+          <div class="refund-status-title">Pending</div>
+          <div class="refund-subnote">Refer to refund manager</div>
+          <div id="refund-status-summary" style="font-size: 13px; color: var(--text-secondary); margin-top: 6px;"></div>
+        </div>
+        <span class="badge badge-warning">Pending</span>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Request for Refund</h2>
+            <p class="card-subtitle">Select individual payments or select all eligible transactions at once to submit a refund request</p>
+          </div>
+          <div class="refund-actions-bar">
+            <span class="badge badge-info tabular">Eligible Total: <strong id="refund-eligible-total" style="margin-left: 4px;">$0.00</strong></span>
+            <button type="button" id="select-all-eligible-btn" class="btn btn-primary btn-sm">Select All Transactions</button>
+            <button type="button" id="clear-selected-btn" class="btn btn-secondary btn-sm">Clear Selection</button>
+          </div>
+        </div>
+
+        <div id="refund-alert" class="alert hidden" role="alert"></div>
+
+        <div class="table-wrap" style="margin-bottom: 20px;">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th style="width: 44px;">
+                  <input type="checkbox" id="refund-select-all-cb" title="Select all eligible transactions" aria-label="Select all eligible transactions" />
+                </th>
+                <th>Reference</th>
+                <th>Service Description</th>
+                <th>Refund Status</th>
+                <th class="text-right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="refund-payments-body">
+              <tr><td colspan="5" class="empty-state-cell" style="color: var(--text-muted);">Loading payments...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form id="refund-request-form" style="border-top: 1px solid var(--border-light); padding-top: 18px;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="refund-reason">Refund Reason</label>
+              <select id="refund-reason" class="form-control" required>
+                <option value="Full Service Refund Request">Full Service Refund Request</option>
+                <option value="Escrow Release / Service Concluded">Escrow Release / Service Concluded</option>
+                <option value="Service Cancelled">Service Cancelled</option>
+                <option value="Duplicate / Overpayment Adjustment">Duplicate / Overpayment Adjustment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Verified Payout Destination</label>
+              <div id="refund-payout-destination" class="form-control" style="background: var(--bg-subtle); color: var(--text-secondary);">
+                Loading destination...
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="refund-notes">Additional Notes (Optional)</label>
+            <textarea id="refund-notes" class="form-control" rows="2" placeholder="Provide any reference instructions for the refund manager..."></textarea>
+          </div>
+
+          <div class="refund-submit-row">
+            <div style="font-size: 14px; color: var(--text-secondary);">
+              Selected for Refund: <strong id="selected-count">0</strong> payment(s) &middot; Total: <strong class="tabular" id="selected-total">$0.00</strong>
+            </div>
+            <button type="submit" id="submit-refund-btn" class="btn btn-primary" disabled>
+              Submit Refund Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Submitted Refund Requests -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Submitted Refund Requests</h2>
+            <p class="card-subtitle">Status of your submitted refund requests</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Refund Ref</th>
+                <th>Reason</th>
+                <th>Payout Destination</th>
+                <th>Status</th>
+                <th>Manager Notes</th>
+                <th class="text-right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="refund-history-body">
+              <tr><td colspan="6" class="empty-state-cell" style="color: var(--text-muted);">No refund requests submitted yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 3: CLIENT PROFILE & SECURITY -->
     <section id="tab-profile" class="tab-panel hidden">
       <div class="grid-2">
         <section class="card">

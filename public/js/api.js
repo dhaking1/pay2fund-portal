@@ -78,16 +78,19 @@
     if (s === "VERIFIED" || s === "COMPLETED") {
       return '<span class="badge badge-success">' + escapeHtml(s.replace(/_/g, " ")) + "</span>";
     }
-    if (s === "PENDING_REVIEW" || s === "PENDING" || s === "PROCESSING") {
-      return '<span class="badge badge-warning">' + escapeHtml(s.replace(/_/g, " ")) + "</span>";
+    if (s === "PENDING_REVIEW" || s === "PENDING") {
+      return '<span class="badge badge-warning">Pending</span>';
+    }
+    if (s === "PROCESSING") {
+      return '<span class="badge badge-warning">Processing</span>';
     }
     if (s === "DECLINED" || s === "LOCKED" || s === "INACTIVE") {
       return '<span class="badge badge-danger">' + escapeHtml(s.replace(/_/g, " ")) + "</span>";
     }
     if (s === "ELIGIBLE") {
-      return '<span class="badge badge-info">ELIGIBLE</span>';
+      return '<span class="badge badge-info">Eligible</span>';
     }
-    return '<span class="badge badge-neutral">' + escapeHtml(s === "NONE" ? "PAID" : s.replace(/_/g, " ")) + "</span>";
+    return '<span class="badge badge-neutral">' + escapeHtml(s === "NONE" ? "Paid" : s.replace(/_/g, " ")) + "</span>";
   }
 
   window.P2FApi = {

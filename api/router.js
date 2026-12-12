@@ -590,6 +590,123 @@ async function handleRequest(request) {
         );
       }
 
+      if (method === "GET" && lowerPath === "/api/client/refunds") {
+        const balance = computeBalance(db, session.userId);
+        const payments = db.payments
+          .filter((p) => p.clientId === session.userId && p.status === "COMPLETED")
+          .sort((a, b) => String(b.paidAtUtc).localeCompare(String(a.paidAtUtc)))
+          .map((p) => {
+            const active = db.refundRequests.find(
+              (r) =>
+                r.paymentId === p.id &&
+                r.clientId === session.userId &&
+                (r.status === "PENDING_REVIEW" || r.status === "PROCESSING" || r.status === "COMPLETED")
+            );
+            return {
+              id: p.id,
+              referenceCode: p.referenceCode,
+              serviceDescription: p.serviceDescription,
+              amountCents: p.amountCents,
+              paidAtUtc: p.paidAtUtc,
+              eligible: !active,
+              refundStatus: active ? active.status : "ELIGIBLE"
+            };
+          });
+
+        const refundRequests = db.refundRequests
+          .filter((r) => r.clientId === session.userId)
+          .sort((a, b) => String(b.requestedAtUtc).localeCompare(String(a.requestedAtUtc)));
+
+        return jsonResponse(
+          200,
+          {
+            ok: true,
+            data: {
+              currency: CURRENCY,
+              payoutDestination: `${profile.payoutMethodLabel} (Acct ${maskAccountNumber(profile.accountNumber)} / Routing ${profile.routingNumber})`,
+              balance,
+              payments,
+              refundRequests
+            }
+          },
+          isHttps
+        );
+      }
+
+      if (method === "POST" && lowerPath === "/api/client/refunds") {
+        const rawIds = Array.isArray(body.paymentIds) ? body.paymentIds.map((x) => String(x)) : [];
+        const uniqueIds = [...new Set(rawIds)];
+        if (uniqueIds.length === 0) {
+          return jsonResponse(400, { ok: false, error: "Please select at least one payment to request a refund." }, isHttps);
+        }
+        const reason = String(body.reason || "").trim();
+        if (!reason) {
+          return jsonResponse(400, { ok: false, error: "Please provide a refund reason." }, isHttps);
+        }
+        const notes = String(body.notes || "").trim();
+
+        const selectedPayments = [];
+        for (const pid of uniqueIds) {
+          const payment = db.payments.find((p) => p.id === pid && p.clientId === session.userId && p.status === "COMPLETED");
+          if (!payment) {
+            return jsonResponse(400, { ok: false, error: "One or more selected payments were not found or are ineligible." }, isHttps);
+          }
+          const already = db.refundRequests.find(
+            (r) =>
+              r.paymentId === pid &&
+              r.clientId === session.userId &&
+              (r.status === "PENDING_REVIEW" || r.status === "PROCESSING" || r.status === "COMPLETED")
+          );
+          if (already) {
+            return jsonResponse(409, { ok: false, error: `Refund already requested or completed for payment ${payment.referenceCode}.` }, isHttps);
+          }
+          selectedPayments.push(payment);
+        }
+
+        const nowUtc = new Date().toISOString();
+        const stamp = nowUtc.slice(2, 10).replace(/-/g, "");
+        const destination = `${profile.payoutMethodLabel} • Routing ${profile.routingNumber}`;
+        const created = [];
+
+        for (const p of selectedPayments) {
+          const req = {
+            id: `ref_${crypto.randomBytes(5).toString("hex")}`,
+            clientId: session.userId,
+            paymentId: p.id,
+            referenceCode: `P2F-REF-${stamp}-${101 + db.refundRequests.length}`,
+            amountCents: p.amountCents,
+            reason,
+            notes,
+            payoutDestination: destination,
+            status: "PENDING_REVIEW",
+            adminNotes: "",
+            requestedAtUtc: nowUtc,
+            updatedAtUtc: nowUtc,
+            processedByAdminId: null
+          };
+          db.refundRequests.push(req);
+          created.push(req);
+        }
+
+        addAudit(
+          db,
+          session.userId,
+          session.username,
+          "REFUND_REQUESTED",
+          "REFUND",
+          created.map((r) => r.id).join(","),
+          `Requested refund for ${created.length} payment(s): ${reason}`,
+          ip
+        );
+        await saveState(db);
+
+        return jsonResponse(
+          201,
+          { ok: true, data: { created, balance: computeBalance(db, session.userId) } },
+          isHttps
+        );
+      }
+
       if (method === "GET" && lowerPath === "/api/client/profile") {
         return jsonResponse(
           200,
