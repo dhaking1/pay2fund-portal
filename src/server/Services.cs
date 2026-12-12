@@ -799,6 +799,26 @@ namespace Pay2Fund
             });
         }
 
+        public ServiceResult AdminResetRefunds(SessionPayload admin, string clientUserId, string ipAddress)
+        {
+            return _store.Write(delegate(DatabaseState db)
+            {
+                int removed = 0;
+                if (string.IsNullOrEmpty(clientUserId))
+                {
+                    removed = db.refundRequests.Count;
+                    db.refundRequests.Clear();
+                }
+                else
+                {
+                    removed = db.refundRequests.RemoveAll(delegate(RefundRequestRecord r) { return r.clientId == clientUserId; });
+                }
+
+                AddAudit(db, admin.userId, admin.username, "ADMIN_RESET_REFUNDS", "REFUND", clientUserId ?? "ALL", "Cleared " + removed + " refund request(s).", ipAddress);
+                return ServiceResult.Success(new Dictionary<string, object> { { "removedCount", removed } }, 200);
+            });
+        }
+
         private void AddAudit(DatabaseState db, string actorId, string actorUsername, string action, string targetType, string targetId, string details, string ipAddress)
         {
             db.auditLogs.Add(new AuditLogRecord

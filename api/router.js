@@ -952,6 +952,22 @@ async function handleRequest(request) {
         return jsonResponse(200, { ok: true, data: { refundRequest: req } }, isHttps);
       }
 
+      if (method === "POST" && lowerPath === "/api/admin/refunds/reset") {
+        const targetClient = String(body.clientUserId || "").trim();
+        let removedCount = 0;
+        if (!targetClient) {
+          removedCount = db.refundRequests.length;
+          db.refundRequests = [];
+        } else {
+          const before = db.refundRequests.length;
+          db.refundRequests = db.refundRequests.filter((r) => r.clientId !== targetClient);
+          removedCount = before - db.refundRequests.length;
+        }
+        addAudit(db, session.userId, session.username, "ADMIN_RESET_REFUNDS", "REFUND", targetClient || "ALL", `Cleared ${removedCount} refund request(s).`, ip);
+        await saveState(db);
+        return jsonResponse(200, { ok: true, data: { removedCount } }, isHttps);
+      }
+
       if (method === "POST" && lowerPath === "/api/admin/change-password") {
         const curr = String(body.currentPassword || "");
         const next = String(body.newPassword || "");

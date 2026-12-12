@@ -28,6 +28,22 @@
 
   document.getElementById("admin-refresh-btn").addEventListener("click", loadDashboard);
 
+  document.getElementById("admin-reset-refunds-btn").addEventListener("click", async function () {
+    if (!window.confirm("Reset and clear all client refund requests? Client balances and payments will return to pre-refund state.")) {
+      return;
+    }
+    try {
+      const res = await api.request("/api/admin/refunds/reset", {
+        method: "POST",
+        body: JSON.stringify({})
+      });
+      showGlobalAlert("Cleared " + (res.removedCount || 0) + " refund request(s).", false);
+      await loadDashboard();
+    } catch (err) {
+      showGlobalAlert(err.message || "Failed to reset refund requests.", true);
+    }
+  });
+
   function renderDashboard() {
     if (!dashboard) return;
     const k = dashboard.kpis;

@@ -572,6 +572,16 @@ namespace Pay2Fund
                     ), null);
                     return;
                 }
+                if (method == "POST" && path == "/api/admin/refunds/reset")
+                {
+                    Dictionary<string, object> body = ParseJsonBody(req.Body);
+                    SendServiceResult(stream, _services.AdminResetRefunds(
+                        session,
+                        GetString(body, "clientUserId"),
+                        req.RemoteIp
+                    ), null);
+                    return;
+                }
                 if (method == "POST" && path == "/api/admin/change-password")
                 {
                     Dictionary<string, object> body = ParseJsonBody(req.Body);

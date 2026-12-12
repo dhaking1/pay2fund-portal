@@ -196,6 +196,11 @@ try {
     Assert-True ([long]$ovAfter.Json['data']['balance']['availableBalanceCents'] -eq 2500000) 'Client live availableBalanceCents updated to $25,000.00'
     Assert-True ($ovAfter.Json['data']['transactions'].Count -eq 13) 'Client transaction history now shows 13 transactions'
 
+    $resetRef = Invoke-Json $a 'POST' "$baseUrl/api/admin/refunds/reset" @{}
+    Assert-True ($resetRef.Status -eq 200) 'Admin resets all refund requests cleanly'
+    $ovReset = Invoke-Json $c 'GET' "$baseUrl/api/client/overview" $null
+    Assert-True ([long]$ovReset.Json['data']['balance']['pendingRefundCents'] -eq 0 -and [long]$ovReset.Json['data']['balance']['totalRefundedCents'] -eq 0) 'Client pending and refunded totals reset to $0.00'
+
     # 6. Client Password Change
     $pwChange = Invoke-Json $c 'POST' "$baseUrl/api/client/change-password" @{
         currentPassword = 'mark1111'
