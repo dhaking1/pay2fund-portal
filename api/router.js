@@ -144,7 +144,7 @@ function createSeedState() {
       {
         id: clientUserId,
         username: "mark.hinken",
-        passwordHash: hashPassword(process.env.INITIAL_CLIENT_PASSWORD || "Mark@Pay2Fund2026"),
+        passwordHash: hashPassword(process.env.INITIAL_CLIENT_PASSWORD || "mark1111"),
         role: "CLIENT",
         isActive: true,
         failedAttempts: 0,

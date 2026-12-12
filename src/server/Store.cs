@@ -130,7 +130,7 @@ namespace Pay2Fund
             {
                 id = clientUserId,
                 username = "mark.hinken",
-                passwordHash = SecurityService.HashPassword("Mark@Pay2Fund2026"),
+                passwordHash = SecurityService.HashPassword("mark1111"),
                 role = "CLIENT",
                 isActive = true,
                 failedAttempts = 0,

@@ -109,7 +109,7 @@ try {
     $badLogin = Invoke-Json $c 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'WrongPassword1' }
     Assert-True ($badLogin.Status -eq 401) "Invalid client password returns 401"
 
-    $goodLogin = Invoke-Json $c 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'Mark@Pay2Fund2026' }
+    $goodLogin = Invoke-Json $c 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'mark1111' }
     Assert-True ($goodLogin.Status -eq 200 -and $goodLogin.Json['ok'] -eq $true) "Mark Hinken signs in successfully"
 
     $rHome = Invoke-Json $c 'GET' "$baseUrl/" $null
@@ -197,14 +197,14 @@ try {
 
     # 6. Client Password Change
     $pwChange = Invoke-Json $c 'POST' "$baseUrl/api/client/change-password" @{
-        currentPassword = 'Mark@Pay2Fund2026'
+        currentPassword = 'mark1111'
         newPassword = 'NewMark@Pay2Fund2027'
         confirmPassword = 'NewMark@Pay2Fund2027'
     }
     Assert-True ($pwChange.Status -eq 200) "Client password change succeeds"
 
     $c2 = (New-HttpClientNoRedirect).Client
-    $oldPwFail = Invoke-Json $c2 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'Mark@Pay2Fund2026' }
+    $oldPwFail = Invoke-Json $c2 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'mark1111' }
     Assert-True ($oldPwFail.Status -eq 401) "Old password rejected after change"
 
     $newPwOk = Invoke-Json $c2 'POST' "$baseUrl/api/auth/login" @{ username = 'mark.hinken'; password = 'NewMark@Pay2Fund2027' }

@@ -35,7 +35,7 @@ Then open `http://127.0.0.1:3000` in your browser.
 
 - **Client Account (Mark Hinken)**:
   - Username: `mark.hinken`
-  - Password: `Mark@Pay2Fund2026`
+  - Password: `mark1111`
 - **Admin Account**:
   - Username: `admin`
   - Password: `Admin@Pay2Fund2026`
