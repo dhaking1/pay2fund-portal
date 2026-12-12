@@ -10,7 +10,7 @@ A self-contained, blue-and-white custom banking and refund tracking web applicat
    - PBKDF2-SHA256 (100,000 iterations) password hashing, HMAC-SHA256 signed `HttpOnly` session cookies, and automatic brute-force lockout.
 
 2. **Client Portal (`/`) — 3 Tabs**:
-   - **Home — Live Balance Overview**:
+   - **Home**:
      - Live auto-refreshing USD balance summary (`$26,200.00` initial total across 12 payments).
      - Assigned **Account Number** (`409281746350`, toggleable mask + copy) and **Routing Number** (`021000021`) for **Mark Hinken** (`Verified`).
      - Complete **Transaction History** right below containing all 12 USD payments (`$1,700`, `$1,000`, `$2,000`, `$2,500`, `$1,500`, `$1,500`, `$1,000`, `$1,000`, `$1,800`, `$1,200`, `$6,000`, `$5,000`).
