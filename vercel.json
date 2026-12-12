@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "vercel_dist",
+  "functions": {
+    "api/router.js": {
+      "includeFiles": "public/*.html"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/router?__path=/" },
+    { "source": "/index.html", "destination": "/api/router?__path=/" },
+    { "source": "/login", "destination": "/api/router?__path=/login" },
+    { "source": "/login.html", "destination": "/api/router?__path=/login" },
+    { "source": "/admin", "destination": "/api/router?__path=/admin" },
+    { "source": "/admin.html", "destination": "/api/router?__path=/admin" },
+    { "source": "/api/(.*)", "destination": "/api/router?__path=/api/$1" }
+  ]
+}

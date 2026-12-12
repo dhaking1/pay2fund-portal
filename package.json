@@ -1,0 +1,12 @@
+{
+  "name": "pay2fund-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-vercel.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

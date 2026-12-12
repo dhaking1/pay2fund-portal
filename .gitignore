@@ -2,4 +2,6 @@ data/db.json
 data/session.key
 config/app.production.json
 backups/
+vercel_dist/
+.vercel/
 *.log
