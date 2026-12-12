@@ -88,7 +88,7 @@
 
     const tbody = document.getElementById("txn-table-body");
     if (txns.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="color: var(--text-muted);">No matching transactions found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="empty-state-cell" style="color: var(--text-muted);">No matching transactions found.</td></tr>';
       document.getElementById("txn-count").textContent = "0";
       document.getElementById("txn-total-sum").textContent = "$0.00";
       return;
@@ -99,11 +99,11 @@
       sumCents += Number(t.amountCents || 0);
       return (
         "<tr>" +
-        '<td class="tabular" style="font-weight: 600; color: var(--brand-navy);">' + api.escapeHtml(t.referenceCode) + "</td>" +
-        "<td>" + api.escapeHtml(t.serviceDescription) + "</td>" +
-        "<td>" + api.statusBadge(t.status) + "</td>" +
-        "<td>" + api.statusBadge(t.refundStatus) + "</td>" +
-        '<td class="text-right tabular" style="font-weight: 700;">' + api.formatUsd(t.amountCents) + "</td>" +
+        '<td data-label="Reference" class="tabular" style="font-weight: 600; color: var(--brand-navy);">' + api.escapeHtml(t.referenceCode) + "</td>" +
+        '<td data-label="Service">' + api.escapeHtml(t.serviceDescription) + "</td>" +
+        '<td data-label="Payment Status">' + api.statusBadge(t.status) + "</td>" +
+        '<td data-label="Refund Status">' + api.statusBadge(t.refundStatus) + "</td>" +
+        '<td data-label="Amount (USD)" class="text-right tabular" style="font-weight: 700;">' + api.formatUsd(t.amountCents) + "</td>" +
         "</tr>"
       );
     }).join("");

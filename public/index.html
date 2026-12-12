@@ -63,7 +63,7 @@
               Account Holder: <strong id="hero-client-name">—</strong> &middot; <span id="hero-last-updated">Syncing...</span>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div class="hero-actions">
             <span class="live-indicator"><span class="live-dot"></span> Live Balance Active</span>
             <button type="button" id="refresh-overview-btn" class="btn btn-ghost btn-sm">Refresh Balance</button>
           </div>
@@ -129,19 +129,18 @@
             <h2 id="txn-heading" class="card-title">Transaction History</h2>
             <p class="card-subtitle">Complete USD payment ledger linked to your Pay2Fund Escort Services account</p>
           </div>
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <div class="search-control-wrap">
             <input
               type="search"
               id="txn-search"
-              class="form-control"
+              class="form-control search-input"
               placeholder="Search reference or service..."
-              style="width: 250px;"
             />
           </div>
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="responsive-table">
             <thead>
               <tr>
                 <th>Reference</th>
