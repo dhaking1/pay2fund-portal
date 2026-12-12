@@ -186,37 +186,19 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Request for Refund</h2>
-            <p class="card-subtitle">Select individual payments or select all eligible transactions at once to submit a refund request</p>
+            <p class="card-subtitle">Request a refund for all eligible payments at once above, or select individual payments below</p>
           </div>
           <div class="refund-actions-bar">
             <span class="badge badge-info tabular">Eligible Total: <strong id="refund-eligible-total" style="margin-left: 4px;">$0.00</strong></span>
-            <button type="button" id="select-all-eligible-btn" class="btn btn-primary btn-sm">Select All Transactions</button>
-            <button type="button" id="clear-selected-btn" class="btn btn-secondary btn-sm">Clear Selection</button>
+            <button type="button" id="request-refund-all-btn" class="btn btn-primary btn-sm">Request Refund for All</button>
+            <button type="button" id="select-all-eligible-btn" class="btn btn-secondary btn-sm">Select All</button>
+            <button type="button" id="clear-selected-btn" class="btn btn-secondary btn-sm">Clear</button>
           </div>
         </div>
 
         <div id="refund-alert" class="alert hidden" role="alert"></div>
 
-        <div class="table-wrap" style="margin-bottom: 20px;">
-          <table class="responsive-table">
-            <thead>
-              <tr>
-                <th style="width: 44px;">
-                  <input type="checkbox" id="refund-select-all-cb" title="Select all eligible transactions" aria-label="Select all eligible transactions" />
-                </th>
-                <th>Reference</th>
-                <th>Service Description</th>
-                <th>Refund Status</th>
-                <th class="text-right">Amount (USD)</th>
-              </tr>
-            </thead>
-            <tbody id="refund-payments-body">
-              <tr><td colspan="5" class="empty-state-cell" style="color: var(--text-muted);">Loading payments...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <form id="refund-request-form" style="border-top: 1px solid var(--border-light); padding-top: 18px;">
+        <form id="refund-request-form" style="border-bottom: 1px solid var(--border-light); padding-bottom: 18px; margin-bottom: 20px;">
           <div class="grid-2">
             <div class="form-group">
               <label class="form-label" for="refund-reason">Refund Reason</label>
@@ -246,10 +228,29 @@
               Selected for Refund: <strong id="selected-count">0</strong> payment(s) &middot; Total: <strong class="tabular" id="selected-total">$0.00</strong>
             </div>
             <button type="submit" id="submit-refund-btn" class="btn btn-primary" disabled>
-              Submit Refund Request
+              Submit Selected Refund
             </button>
           </div>
         </form>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th style="width: 44px;">
+                  <input type="checkbox" id="refund-select-all-cb" title="Select all eligible transactions" aria-label="Select all eligible transactions" />
+                </th>
+                <th>Reference</th>
+                <th>Service Description</th>
+                <th>Refund Status</th>
+                <th class="text-right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="refund-payments-body">
+              <tr><td colspan="5" class="empty-state-cell" style="color: var(--text-muted);">Loading payments...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Submitted Refund Requests -->

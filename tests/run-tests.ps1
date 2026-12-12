@@ -115,7 +115,7 @@ try {
     $rHome = Invoke-Json $c 'GET' "$baseUrl/" $null
     Assert-True ($rHome.Status -eq 200 -and $rHome.Body -match 'Live Balance Overview' -and $rHome.Body -match 'Request for Refund' -and $rHome.Body -match 'Client Profile') "Client home page contains Home, Request for Refund, and Client Profile tabs"
     Assert-True ($rHome.Body -match 'id="tab-refund"' -and $rHome.Body -match 'Refer to refund manager') 'Request for Refund page includes Pending / Refer to refund manager status'
-    Assert-True ($rHome.Body -match 'refund-select-all-cb' -and $rHome.Body -match 'Select All Transactions') 'Refund page has Select All Transactions option'
+    Assert-True ($rHome.Body -match 'request-refund-all-btn' -and $rHome.Body.IndexOf('id="refund-request-form"') -lt $rHome.Body.IndexOf('id="refund-payments-body"')) 'Request Refund for All and form appear at the top of the refund page'
     Assert-True ($rHome.Body -notmatch '<th>Date</th>') 'Home Transaction History has no Date column'
     Assert-True ($rHome.Body -notmatch 'prof-email' -and $rHome.Body -notmatch 'prof-phone') 'Client profile omits email address and phone number'
 

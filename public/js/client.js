@@ -179,6 +179,10 @@
     document.getElementById("selected-count").textContent = String(count);
     document.getElementById("selected-total").textContent = api.formatUsd(selectedCents);
     document.getElementById("submit-refund-btn").disabled = count === 0;
+    const allBtn = document.getElementById("request-refund-all-btn");
+    if (allBtn) {
+      allBtn.disabled = eligibleCount === 0;
+    }
   }
 
   function renderRefundStatusCell(status) {
@@ -287,17 +291,16 @@
     renderRefunds();
   });
 
-  document.getElementById("refund-request-form").addEventListener("submit", async function (e) {
-    e.preventDefault();
+  async function submitRefundPaymentIds(paymentIds) {
     const alertBox = document.getElementById("refund-alert");
     alertBox.className = "alert hidden";
-
-    const paymentIds = Array.from(state.selectedPaymentIds);
-    if (paymentIds.length === 0) return;
+    if (!paymentIds || paymentIds.length === 0) return;
 
     const btn = document.getElementById("submit-refund-btn");
+    const allBtn = document.getElementById("request-refund-all-btn");
     btn.disabled = true;
     btn.textContent = "Submitting...";
+    if (allBtn) allBtn.disabled = true;
 
     try {
       const reason = document.getElementById("refund-reason").value;
@@ -315,9 +318,23 @@
       alertBox.textContent = err.message || "Could not submit refund request.";
       alertBox.className = "alert alert-error";
     } finally {
-      btn.textContent = "Submit Refund Request";
+      btn.textContent = "Submit Selected Refund";
       updateRefundSelectionSummary();
     }
+  }
+
+  document.getElementById("request-refund-all-btn").addEventListener("click", function () {
+    if (!state.refunds) return;
+    const allEligibleIds = (state.refunds.payments || [])
+      .filter(function (p) { return p.eligible; })
+      .map(function (p) { return p.id; });
+    if (allEligibleIds.length === 0) return;
+    submitRefundPaymentIds(allEligibleIds);
+  });
+
+  document.getElementById("refund-request-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitRefundPaymentIds(Array.from(state.selectedPaymentIds));
   });
 
   async function loadRefunds() {
