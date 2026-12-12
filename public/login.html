@@ -10,27 +10,42 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
-        <div class="brand-mark">P2F</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18" />
+            <path d="M5 21V10" />
+            <path d="M9 21V10" />
+            <path d="M15 21V10" />
+            <path d="M19 21V10" />
+            <path d="M2 10l10-6 10 6" />
+          </svg>
+        </div>
         <div>
           <div class="brand-title">Pay2Fund Escort Services</div>
-          <div class="brand-subtitle">Client Escrow &amp; Refund Banking Portal</div>
+          <div class="brand-subtitle">Private Client Escrow &amp; Settlement Portal</div>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="user-pill">Encrypted Client Gateway</span>
+        <span class="user-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Protected Banking Gateway
+        </span>
       </div>
     </div>
   </header>
 
   <main class="login-container">
     <div class="login-grid">
-      <!-- Left Showcase Panel (Informational Tabs Only — No Balance Data Exposed) -->
+      <!-- Left Institutional Overview Panel (Informational Only — No Balances Exposed) -->
       <section class="login-showcase" aria-label="Portal overview">
         <div>
-          <span class="showcase-eyebrow">Pay2Fund Escort Services &middot; Client Banking</span>
-          <h1 class="showcase-title">Transparent Escrow Custody &amp; Refund Tracking</h1>
+          <span class="showcase-eyebrow">Pay2Fund Escort Services &middot; Private Client Portal</span>
+          <h1 class="showcase-title">Secure Escrow Custody &amp; Settlement Visibility</h1>
           <p class="showcase-copy">
-            Sign in with your assigned credentials to access your private client portal, monitor your live escrow balance after authentication, and manage refund requests across every service payment.
+            Access your dedicated Pay2Fund Escort Services account to view your live escrow balance after authentication, inspect recorded service payments, and verify your client banking profile.
           </p>
         </div>
 
@@ -49,47 +64,47 @@
 
           <div class="login-tab-panel" id="info-panel-balance" style="margin-top: 12px;">
             <h3>Live Balance Overview</h3>
-            <p>Available only after signing in—view your real-time USD escrow balance, total service payments, and active refund totals in one dashboard.</p>
+            <p>Displayed exclusively after sign-in—review your real-time USD escrow balance, total service deposits, and settlement totals from one unified dashboard.</p>
             <ul class="feature-checklist">
-              <li><span class="check-dot">&#10003;</span> Real-time USD balance ledger updated automatically</li>
-              <li><span class="check-dot">&#10003;</span> Dedicated client account &amp; ABA routing numbers</li>
-              <li><span class="check-dot">&#10003;</span> Complete transaction history for every payment</li>
+              <li><span class="check-dot">&#10003;</span> Real-time USD escrow balance updated automatically</li>
+              <li><span class="check-dot">&#10003;</span> Dedicated client account &amp; ABA routing credentials</li>
+              <li><span class="check-dot">&#10003;</span> Complete transaction ledger for every payment made</li>
             </ul>
           </div>
 
           <div class="login-tab-panel hidden" id="info-panel-refunds" style="margin-top: 12px;">
             <h3>Refunds Across All Payments</h3>
-            <p>Track refund settlement status across every payment directly within your Home transaction history and live balance summary.</p>
+            <p>Monitor refund and settlement progress across all service payments directly inside your authenticated transaction ledger and balance summary.</p>
             <ul class="feature-checklist">
-              <li><span class="check-dot">&#10003;</span> Unified refund status per recorded payment</li>
-              <li><span class="check-dot">&#10003;</span> Direct payout routing to your verified escrow account</li>
-              <li><span class="check-dot">&#10003;</span> Live balance updates as refunds are processed</li>
+              <li><span class="check-dot">&#10003;</span> Clear settlement status per recorded payment</li>
+              <li><span class="check-dot">&#10003;</span> Direct disbursement routing to your verified escrow account</li>
+              <li><span class="check-dot">&#10003;</span> Instant balance updates as settlements complete</li>
             </ul>
           </div>
 
           <div class="login-tab-panel hidden" id="info-panel-profile" style="margin-top: 12px;">
             <h3>Verified Client Profile &amp; Security</h3>
-            <p>Review your verified client identity credentials, assigned banking details, and rotate your portal password anytime.</p>
+            <p>Confirm your verified client standing, assigned banking details, and manage your portal password securely after sign-in.</p>
             <ul class="feature-checklist">
-              <li><span class="check-dot">&#10003;</span> Verified client status &amp; unique client code</li>
-              <li><span class="check-dot">&#10003;</span> PBKDF2-encrypted credentials &amp; signed sessions</li>
-              <li><span class="check-dot">&#10003;</span> Self-service password management after sign-in</li>
+              <li><span class="check-dot">&#10003;</span> Verified client badge &amp; dedicated client reference code</li>
+              <li><span class="check-dot">&#10003;</span> Multi-layer credential encryption &amp; protected sessions</li>
+              <li><span class="check-dot">&#10003;</span> Instant self-service password rotation inside your profile</li>
             </ul>
           </div>
         </div>
 
         <div class="trust-bar">
           <div>
-            <div class="trust-item-title">Session Protection</div>
-            <div class="trust-item-sub">HMAC-signed HttpOnly cookies</div>
+            <div class="trust-item-title">Bank-Grade Encryption</div>
+            <div class="trust-item-sub">256-bit TLS protected access</div>
           </div>
           <div>
             <div class="trust-item-title">Strict Privacy</div>
             <div class="trust-item-sub">Balances hidden until login</div>
           </div>
           <div>
-            <div class="trust-item-title">Audit Logged</div>
-            <div class="trust-item-sub">Every refund step tracked</div>
+            <div class="trust-item-title">Verified Ledger</div>
+            <div class="trust-item-sub">Every settlement step documented</div>
           </div>
         </div>
       </section>
@@ -97,13 +112,18 @@
       <!-- Right Login Card (Username & Password Login Only) -->
       <section class="login-card" aria-labelledby="login-heading">
         <div class="login-brand">
-          <div class="login-brand-badge">P2F</div>
+          <div class="login-brand-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
           <div>
             <h2 id="login-heading" style="margin: 0; font-size: 21px; color: var(--brand-navy);">
-              Sign In to Your Account
+              Client Portal Sign In
             </h2>
             <p style="margin: 3px 0 0; font-size: 13px; color: var(--text-muted);">
-              Pay2Fund Escort Services &middot; Secure Login
+              Pay2Fund Escort Services &middot; Authorized Access
             </p>
           </div>
         </div>
@@ -143,17 +163,28 @@
           </div>
 
           <button type="submit" id="login-submit" class="btn btn-primary" style="width: 100%; padding: 12px 16px; margin-top: 8px; font-size: 15px;">
-            Sign In
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Sign In Securely
           </button>
         </form>
 
-        <div style="margin-top: 22px; padding: 14px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-light); font-size: 12px; color: var(--text-secondary);">
-          <strong style="color: var(--brand-navy); display: block; margin-bottom: 3px;">Authorized Client Access Only</strong>
-          Credentials are issued directly by Pay2Fund Escort Services. Live balances and account details appear only after successful authentication.
+        <div style="margin-top: 22px; padding: 14px 16px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-light); font-size: 12px; color: var(--text-secondary);">
+          <strong style="color: var(--brand-navy); display: block; margin-bottom: 3px;">Protected Client Access</strong>
+          Sign-in credentials are provisioned directly by Pay2Fund Escort Services. Account balances and settlement records remain confidential until authenticated.
         </div>
       </section>
     </div>
   </main>
+
+  <footer class="site-footer" style="background: rgba(255,255,255,0.92);">
+    <div class="site-footer-inner">
+      <span>&copy; 2026 Pay2Fund Escort Services. All rights reserved.</span>
+      <span>Private Client Escrow &amp; Settlement Custody</span>
+    </div>
+  </footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/login.js"></script>

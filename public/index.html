@@ -10,10 +10,19 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
-        <div class="brand-mark">P2F</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18" />
+            <path d="M5 21V10" />
+            <path d="M9 21V10" />
+            <path d="M15 21V10" />
+            <path d="M19 21V10" />
+            <path d="M2 10l10-6 10 6" />
+          </svg>
+        </div>
         <div>
           <div class="brand-title">Pay2Fund Escort Services</div>
-          <div class="brand-subtitle">Client Escrow &amp; Refund Portal</div>
+          <div class="brand-subtitle">Private Client Escrow &amp; Settlement Portal</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -25,8 +34,20 @@
 
   <nav class="tabs-bar" aria-label="Client portal navigation">
     <div class="tabs-inner">
-      <button type="button" class="tab-btn active" data-tab="home">Home — Live Balance Overview</button>
-      <button type="button" class="tab-btn" data-tab="profile">Client Profile &amp; Security</button>
+      <button type="button" class="tab-btn active" data-tab="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Home — Live Balance Overview
+      </button>
+      <button type="button" class="tab-btn" data-tab="profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Client Profile &amp; Security
+      </button>
     </div>
   </nav>
 
@@ -38,13 +59,13 @@
           <div>
             <div class="hero-label">Live Balance Overview (USD)</div>
             <div class="hero-amount tabular" id="hero-available-balance">$0.00</div>
-            <div style="font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 4px;">
+            <div style="font-size: 13px; color: rgba(255,255,255,0.84); margin-top: 6px;">
               Account Holder: <strong id="hero-client-name">—</strong> &middot; <span id="hero-last-updated">Syncing...</span>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span class="live-indicator"><span class="live-dot"></span> Live Balance Active</span>
-            <button type="button" id="refresh-overview-btn" class="btn btn-ghost btn-sm">Refresh Now</button>
+            <button type="button" id="refresh-overview-btn" class="btn btn-ghost btn-sm">Refresh Balance</button>
           </div>
         </div>
 
@@ -66,20 +87,20 @@
 
       <!-- Client Account & Routing Strip -->
       <section class="account-strip" aria-labelledby="account-strip-title">
-        <div class="card-header" style="margin-bottom: 12px;">
+        <div class="card-header" style="margin-bottom: 14px;">
           <div>
             <h2 id="account-strip-title" class="card-title">Client Escrow Account &amp; Routing Details</h2>
-            <p class="card-subtitle">Assigned banking credentials for incoming service payments and verified refund payouts</p>
+            <p class="card-subtitle">Verified banking credentials assigned for service custody and settlement disbursements</p>
           </div>
           <div id="account-verified-badge"></div>
         </div>
 
         <div class="account-details-grid">
-          <div>
+          <div class="profile-cell">
             <div class="detail-item-label">Client Name</div>
             <div class="detail-item-value" id="acct-client-name">—</div>
           </div>
-          <div>
+          <div class="profile-cell">
             <div class="detail-item-label">Account Number</div>
             <div class="detail-item-value tabular">
               <span id="acct-number-display">—</span>
@@ -87,15 +108,15 @@
               <button type="button" id="copy-acct-btn" class="btn btn-secondary btn-sm">Copy</button>
             </div>
           </div>
-          <div>
+          <div class="profile-cell">
             <div class="detail-item-label">Routing Number (ABA)</div>
             <div class="detail-item-value tabular">
               <span id="routing-number-display">—</span>
               <button type="button" id="copy-routing-btn" class="btn btn-secondary btn-sm">Copy</button>
             </div>
           </div>
-          <div>
-            <div class="detail-item-label">Client ID</div>
+          <div class="profile-cell">
+            <div class="detail-item-label">Client Reference ID</div>
             <div class="detail-item-value tabular" id="acct-client-code">—</div>
           </div>
         </div>
@@ -114,7 +135,7 @@
               id="txn-search"
               class="form-control"
               placeholder="Search reference or service..."
-              style="width: 240px;"
+              style="width: 250px;"
             />
           </div>
         </div>
@@ -134,7 +155,7 @@
               <tr><td colspan="5" style="color: var(--text-muted);">Loading transactions...</td></tr>
             </tbody>
             <tfoot>
-              <tr style="background: var(--bg-subtle); font-weight: 700;">
+              <tr style="background: var(--bg-subtle); font-weight: 700; border-top: 1px solid var(--border-light);">
                 <td colspan="4">Total Recorded Payments (<span id="txn-count">0</span>)</td>
                 <td class="text-right tabular" id="txn-total-sum">$0.00</td>
               </tr>
@@ -151,42 +172,42 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Verified Client Profile</h2>
-              <p class="card-subtitle">Identity verification and assigned banking details</p>
+              <p class="card-subtitle">Identity verification status and assigned escrow banking credentials</p>
             </div>
             <div id="profile-verified-badge"></div>
           </div>
 
-          <div style="display: grid; gap: 14px;">
-            <div>
-              <div class="detail-item-label">Full Name</div>
+          <div style="display: grid; gap: 12px;">
+            <div class="profile-cell">
+              <div class="detail-item-label">Account Holder Full Name</div>
               <div class="detail-item-value" id="prof-full-name">—</div>
             </div>
             <div class="grid-2">
-              <div>
-                <div class="detail-item-label">Username</div>
+              <div class="profile-cell">
+                <div class="detail-item-label">Portal Username</div>
                 <div class="detail-item-value" id="prof-username">—</div>
               </div>
-              <div>
-                <div class="detail-item-label">Client Code</div>
+              <div class="profile-cell">
+                <div class="detail-item-label">Client Reference Code</div>
                 <div class="detail-item-value tabular" id="prof-client-code">—</div>
               </div>
             </div>
             <div class="grid-2">
-              <div>
+              <div class="profile-cell">
                 <div class="detail-item-label">Account Number</div>
                 <div class="detail-item-value tabular" id="prof-account-number">—</div>
               </div>
-              <div>
-                <div class="detail-item-label">Routing Number</div>
+              <div class="profile-cell">
+                <div class="detail-item-label">Routing Number (ABA)</div>
                 <div class="detail-item-value tabular" id="prof-routing-number">—</div>
               </div>
             </div>
             <div class="grid-2">
-              <div>
-                <div class="detail-item-label">Payout Method</div>
+              <div class="profile-cell">
+                <div class="detail-item-label">Settlement Method</div>
                 <div class="detail-item-value" id="prof-payout-label">—</div>
               </div>
-              <div>
+              <div class="profile-cell">
                 <div class="detail-item-label">Last Sign-In</div>
                 <div class="detail-item-value" id="prof-last-login">—</div>
               </div>
@@ -226,6 +247,13 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>&copy; 2026 Pay2Fund Escort Services. All rights reserved.</span>
+      <span>Verified Client Session &middot; USD Escrow Custody</span>
+    </div>
+  </footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/client.js"></script>

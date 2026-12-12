@@ -92,6 +92,7 @@ try {
     Assert-True ($rLoginPage.Headers.GetValues('X-Frame-Options') -contains 'DENY') "Response includes X-Frame-Options: DENY"
     Assert-True ($rLoginPage.Body -match 'Pay2Fund Escort Services') "Login page displays Pay2Fund Escort Services"
     Assert-True ($rLoginPage.Body -match 'Live Balance Overview' -and $rLoginPage.Body -match 'Refunds Across Payments' -and $rLoginPage.Body -match 'Verified Client Profile') "Login page showcases 3 informational tabs"
+    Assert-True ($rLoginPage.Body -notmatch 'HMAC|HttpOnly|PBKDF2') "Login page contains no internal cryptographic jargon"
     Assert-True ($rLoginPage.Body -notmatch 'Sign Up|Create Account|Register') "Login page has NO sign-up option"
     Assert-True ($rLoginPage.Body -notmatch '26,200') "Login page does NOT expose live balance before sign-in"
 
