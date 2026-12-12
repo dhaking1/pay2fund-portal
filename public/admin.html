@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Pay2Fund Escort Services</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark">P2F</div>
+        <div>
+          <div class="brand-title">Pay2Fund Escort Services</div>
+          <div class="brand-subtitle">Protected Operations &amp; Admin Console</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-pill">ADMIN ROLE</span>
+        <button type="button" id="admin-refresh-btn" class="btn btn-ghost btn-sm">Refresh</button>
+        <button type="button" id="admin-logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Admin portal navigation">
+    <div class="tabs-inner">
+      <button type="button" class="tab-btn active" data-tab="refunds">Refund Queue</button>
+      <button type="button" class="tab-btn" data-tab="clients">Clients &amp; Payments</button>
+      <button type="button" class="tab-btn" data-tab="audit">Audit Log &amp; Security</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="admin-global-alert" class="alert hidden" role="alert"></div>
+
+    <!-- KPI Row -->
+    <section class="grid-4" style="margin-bottom: 20px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Clients</div>
+        <div class="kpi-value tabular" id="kpi-clients">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Escrow Paid</div>
+        <div class="kpi-value tabular" id="kpi-paid">$0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Refunds</div>
+        <div class="kpi-value tabular" id="kpi-pending">$0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Completed Refunds</div>
+        <div class="kpi-value tabular" id="kpi-completed">$0.00</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: REFUND QUEUE -->
+    <section id="admin-tab-refunds" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Client Refund Requests Queue</h2>
+            <p class="card-subtitle">Approve, process, complete, or decline client refund requests. Completed refunds update live client balances immediately.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Refund Ref</th>
+                <th>Client</th>
+                <th>Payment Ref</th>
+                <th>Reason &amp; Client Notes</th>
+                <th>Amount</th>
+                <th>Current Status</th>
+                <th>Update Status &amp; Admin Note</th>
+              </tr>
+            </thead>
+            <tbody id="admin-refunds-body">
+              <tr><td colspan="7" style="color: var(--text-muted);">Loading refund queue...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLIENTS & PAYMENTS -->
+    <section id="admin-tab-clients" class="tab-panel hidden">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Client Accounts &amp; Live Balances</h2>
+            <p class="card-subtitle">Manage client verification, active access, and password resets</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Account / Routing</th>
+                <th>Available Balance</th>
+                <th>Pending Refunds</th>
+                <th>Verification</th>
+                <th>Account</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-clients-body">
+              <tr><td colspan="7" style="color: var(--text-muted);">Loading clients...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Record Client Payment</h2>
+              <p class="card-subtitle">Add a confirmed USD service payment to a client's ledger</p>
+            </div>
+          </div>
+          <form id="admin-add-payment-form">
+            <div class="form-group">
+              <label class="form-label" for="pay-client-select">Client</label>
+              <select id="pay-client-select" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pay-amount-usd">Amount (USD)</label>
+              <input id="pay-amount-usd" type="number" step="0.01" min="1" class="form-control" placeholder="e.g. 1500.00" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pay-description">Service Description</label>
+              <input id="pay-description" type="text" class="form-control" placeholder="e.g. Escrow Retainer Deposit" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Add Payment to Ledger</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Create New Client Account</h2>
+              <p class="card-subtitle">Provision login-only client credentials and banking numbers</p>
+            </div>
+          </div>
+          <form id="admin-create-client-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="new-client-name">Full Name</label>
+                <input id="new-client-name" type="text" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-client-username">Username</label>
+                <input id="new-client-username" type="text" class="form-control" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="new-client-password">Initial Password</label>
+                <input id="new-client-password" type="password" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-client-verification">Verification</label>
+                <select id="new-client-verification" class="form-control">
+                  <option value="VERIFIED">VERIFIED</option>
+                  <option value="PENDING">PENDING</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="new-client-email">Email</label>
+                <input id="new-client-email" type="email" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-client-phone">Phone</label>
+                <input id="new-client-phone" type="text" class="form-control" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="new-client-acct">Account Number (Optional)</label>
+                <input id="new-client-acct" type="text" class="form-control" placeholder="Auto-generated if blank" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-client-routing">Routing Number</label>
+                <input id="new-client-routing" type="text" class="form-control" value="021000021" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Client Account</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">All Recorded Payments</h2>
+            <p class="card-subtitle">Complete system-wide payment ledger</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Client</th>
+                <th>Date</th>
+                <th>Service Description</th>
+                <th>Status</th>
+                <th class="text-right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-payments-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 3: AUDIT LOG & ADMIN SECURITY -->
+    <section id="admin-tab-audit" class="tab-panel hidden">
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Admin Password Update</h2>
+              <p class="card-subtitle">Rotate administrator credentials</p>
+            </div>
+          </div>
+          <form id="admin-password-form">
+            <div class="form-group">
+              <label class="form-label" for="admin-curr-pw">Current Password</label>
+              <input id="admin-curr-pw" type="password" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-new-pw">New Password</label>
+              <input id="admin-new-pw" type="password" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-conf-pw">Confirm New Password</label>
+              <input id="admin-conf-pw" type="password" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Update Admin Password</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Security &amp; Ledger Audit Trail</h2>
+            <p class="card-subtitle">Most recent 50 authentication, payment, and refund actions</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="admin-audit-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

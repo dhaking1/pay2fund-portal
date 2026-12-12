@@ -1,0 +1,15 @@
+{
+  "appName": "Pay2Fund Escort Services",
+  "environment": "production",
+  "host": "127.0.0.1",
+  "port": 3000,
+  "sessionTtlMinutes": 60,
+  "maxFailedLoginAttempts": 5,
+  "lockoutMinutes": 15,
+  "currency": "USD",
+  "secureCookies": true,
+  "trustProxyHeaders": true,
+  "allowedOrigins": [
+    "https://portal.yourdomain.com"
+  ]
+}

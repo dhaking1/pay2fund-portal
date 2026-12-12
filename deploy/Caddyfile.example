@@ -1,0 +1,11 @@
+# Replace portal.yourdomain.com with your actual domain name.
+# Caddy automatically provisions and renews Let's Encrypt HTTPS certificates.
+
+portal.yourdomain.com {
+    encode gzip
+
+    reverse_proxy 127.0.0.1:3000 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-For {remote_host}
+    }
+}
