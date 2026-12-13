@@ -156,7 +156,7 @@ namespace Pay2Fund
                 updatedAtUtc = now
             });
 
-            // 3. Seed Exact 12 USD Payments for Mark Hinken ($26,200.00 total)
+            // 3. Seed Exact 12 USD Payments for Mark Hinken ($25,700.00 total)
             long[] amountsCents = new long[]
             {
                 170000L, // $1,700
@@ -167,7 +167,7 @@ namespace Pay2Fund
                 150000L, // $1,500
                 100000L, // $1,000
                 100000L, // $1,000
-                180000L, // $1,800
+                130000L, // $1,300
                 120000L, // $1,200
                 600000L, // $6,000
                 500000L  // $5,000
@@ -214,7 +214,7 @@ namespace Pay2Fund
                 action = "SYSTEM_SEED",
                 targetType = "CLIENT",
                 targetId = clientUserId,
-                details = "Initialized Pay2Fund Escort Services ledger for Mark Hinken with 12 payments ($26,200.00).",
+                details = "Initialized Pay2Fund Escort Services ledger for Mark Hinken with 12 payments ($25,700.00).",
                 ipAddress = "127.0.0.1",
                 createdAtUtc = now
             });

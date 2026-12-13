@@ -110,7 +110,7 @@ function createSeedState() {
   const clientUserId = "usr_client_mh01";
   const amountsCents = [
     170000, 100000, 200000, 250000, 150000, 150000,
-    100000, 100000, 180000, 120000, 600000, 500000
+    100000, 100000, 130000, 120000, 600000, 500000
   ];
   const descriptions = [
     "Escrow Retainer Payment — Tranche 01",
@@ -188,7 +188,7 @@ function createSeedState() {
         action: "SYSTEM_SEED",
         targetType: "CLIENT",
         targetId: clientUserId,
-        details: "Initialized Pay2Fund Escort Services ledger for Mark Hinken with 12 payments ($26,200.00).",
+        details: "Initialized Pay2Fund Escort Services ledger for Mark Hinken with 12 payments ($25,700.00).",
         ipAddress: "127.0.0.1",
         createdAtUtc: now
       }

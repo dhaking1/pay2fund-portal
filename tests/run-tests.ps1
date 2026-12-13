@@ -94,7 +94,7 @@ try {
     Assert-True ($rLoginPage.Body -match 'Live Balance Overview' -and $rLoginPage.Body -match 'Refunds Across Payments' -and $rLoginPage.Body -match 'Verified Client Profile') "Login page showcases 3 informational tabs"
     Assert-True ($rLoginPage.Body -notmatch 'HMAC|HttpOnly|PBKDF2') "Login page contains no internal cryptographic jargon"
     Assert-True ($rLoginPage.Body -notmatch 'Sign Up|Create Account|Register') "Login page has NO sign-up option"
-    Assert-True ($rLoginPage.Body -notmatch '26,200') "Login page does NOT expose live balance before sign-in"
+    Assert-True ($rLoginPage.Body -notmatch '26,200|25,700') "Login page does NOT expose live balance before sign-in"
 
     $rClientApiAnon = Invoke-Json $anon 'GET' "$baseUrl/api/client/overview" $null
     Assert-True ($rClientApiAnon.Status -eq 401) "Unauthenticated /api/client/overview returns 401"
@@ -132,11 +132,11 @@ try {
     Assert-True ($ovData['client']['fullName'] -eq 'Mark Hinken') "Client name is Mark Hinken"
     Assert-True ($ovData['client']['accountNumber'] -eq '409281746350') "Client account number present"
     Assert-True ($ovData['client']['routingNumber'] -eq '021000021') "Client routing number present"
-    Assert-True ([long]$ovData['balance']['totalPaidCents'] -eq 2620000) 'Total payments sum exactly to $26,200.00 (2620000 cents)'
-    Assert-True ([long]$ovData['balance']['availableBalanceCents'] -eq 2620000) 'Available balance is $26,200.00'
+    Assert-True ([long]$ovData['balance']['totalPaidCents'] -eq 2570000) 'Total payments sum exactly to $25,700.00 (2570000 cents)'
+    Assert-True ([long]$ovData['balance']['availableBalanceCents'] -eq 2570000) 'Available balance is $25,700.00'
     Assert-True ($ovData['transactions'].Count -eq 12) 'Transaction history contains all 12 payments'
 
-    $expectedAmounts = @(170000, 100000, 200000, 250000, 150000, 150000, 100000, 100000, 180000, 120000, 600000, 500000)
+    $expectedAmounts = @(170000, 100000, 200000, 250000, 150000, 150000, 100000, 100000, 130000, 120000, 600000, 500000)
     $actualSorted = @($ovData['transactions'] | ForEach-Object { [long]$_['amountCents'] } | Sort-Object)
     $expectedSorted = @($expectedAmounts | Sort-Object)
     Assert-True (($actualSorted -join ',') -eq ($expectedSorted -join ',')) 'All 12 exact payment amounts match user specification'
@@ -190,10 +190,10 @@ try {
     }
     Assert-True ($addPay.Status -eq 201) 'Admin records new $500 payment for Mark Hinken'
 
-    # Verify client's live balance reflects completed refund (-$1,700) + new payment (+$500) = $25,000.00
+    # Verify client's live balance reflects completed refund (-$1,700) + new payment (+$500) = $24,500.00
     $ovAfter = Invoke-Json $c 'GET' "$baseUrl/api/client/overview" $null
     Assert-True ([long]$ovAfter.Json['data']['balance']['totalRefundedCents'] -eq 170000) 'Client totalRefundedCents updated to $1,700.00'
-    Assert-True ([long]$ovAfter.Json['data']['balance']['availableBalanceCents'] -eq 2500000) 'Client live availableBalanceCents updated to $25,000.00'
+    Assert-True ([long]$ovAfter.Json['data']['balance']['availableBalanceCents'] -eq 2450000) 'Client live availableBalanceCents updated to $24,500.00'
     Assert-True ($ovAfter.Json['data']['transactions'].Count -eq 13) 'Client transaction history now shows 13 transactions'
 
     $resetRef = Invoke-Json $a 'POST' "$baseUrl/api/admin/refunds/reset" @{}
