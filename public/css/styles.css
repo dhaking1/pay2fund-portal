@@ -603,6 +603,80 @@ tbody tr:hover {
   flex-wrap: wrap;
 }
 
+/* Pending Refund Payment Notice Strip */
+.refund-notice-strip {
+  background: linear-gradient(135deg, #fffdf7 0%, #fffbeb 100%);
+  border: 1px solid var(--warning-border);
+  border-left: 4px solid #d97706;
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.refund-notice-body {
+  flex: 1;
+  min-width: 240px;
+}
+
+.refund-notice-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.refund-notice-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.refund-notice-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.refund-notice-amount-box {
+  background: #ffffff;
+  border: 1px solid var(--warning-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.refund-notice-amount-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--warning-text);
+}
+
+.refund-notice-amount-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  margin-top: 2px;
+}
+
 /* Footer */
 .site-footer {
   margin-top: auto;
@@ -925,6 +999,20 @@ tbody tr:hover {
   }
   .account-strip {
     padding: 16px;
+  }
+  .refund-notice-strip {
+    padding: 16px;
+    gap: 12px;
+  }
+  .refund-notice-body {
+    min-width: 0;
+  }
+  .refund-notice-amount-box {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
   .account-details-grid {
     grid-template-columns: 1fr;
